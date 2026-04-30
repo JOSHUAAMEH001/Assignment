@@ -1,6 +1,7 @@
+import { SupportChatButton } from '@/components/xend';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 const QUICK_ACTIONS = [
   { label: 'To Bank', icon: 'account-balance', badge: 'NEW' },
@@ -28,12 +29,10 @@ export default function HomeScreen() {
             <MaterialIcons name="person" size={22} color="#9FB6FF" />
           </View>
           <View style={styles.headerText}>
-            <Text style={styles.heading}>Hi, @Joshua_Ameh</Text>
+            <Text style={styles.heading}>Hi, Joshua Ameh</Text>
             <Text style={styles.subtitle}>Start saving now</Text>
           </View>
-          <View style={styles.chatButton}>
-            <Image source={require('../assets/images/chat.png')} style={styles.chatIcon} />
-          </View>
+          <SupportChatButton />
         </View>
 
         <View style={styles.balanceCard}>
@@ -43,7 +42,7 @@ export default function HomeScreen() {
               <MaterialIcons name={showBalance ? 'visibility' : 'visibility-off'} size={22} color="#fff" />
             </TouchableOpacity>
           </View>
-          <Text style={styles.balanceAmount}>{showBalance ? '$25,657.80' : '********'}</Text>
+          <Text style={styles.balanceAmount}>{showBalance ? '₦2,450,120' : '********'}</Text>
           <Text style={styles.historyText}>Transaction History <Text style={styles.historyArrow}>&gt;</Text></Text>
 
           <View style={styles.overlayCard}>
@@ -53,7 +52,7 @@ export default function HomeScreen() {
               </View>
               <View>
                 <Text style={styles.overlayTitle}>Total Savings</Text>
-                <Text style={styles.overlayAmount}>********</Text>
+                <Text style={styles.overlayAmount}>₦890,000</Text>
               </View>
             </View>
             <View style={styles.planButton}>

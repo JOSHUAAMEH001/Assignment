@@ -1,10 +1,11 @@
+import CustomTabBar from '@/components/xend/CustomTabBar';
+import { XendColors } from '@/constants/xend-theme';
 import { MaterialIcons } from '@expo/vector-icons';
 import { BottomTabBarButtonProps } from '@react-navigation/bottom-tabs';
 import { PlatformPressable } from '@react-navigation/elements';
 import { Tabs } from 'expo-router';
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import CustomTabBar from '../../components/xend/CustomTabBar';
 
 function ReferralTabButton(props: BottomTabBarButtonProps) {
   const selected = props.accessibilityState?.selected;
@@ -27,8 +28,8 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: '#2F4BFF',
-        tabBarInactiveTintColor: '#6B7280',
+        tabBarActiveTintColor: XendColors.primary,
+        tabBarInactiveTintColor: XendColors.textSecondary,
         tabBarLabelStyle: styles.tabLabel,
       }}
     >
@@ -88,8 +89,8 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: '#111',
-    borderTopColor: '#1A1A1A',
+    backgroundColor: XendColors.surface,
+    borderTopColor: XendColors.border,
     height: 75,
     paddingBottom: 10,
     paddingTop: 8,

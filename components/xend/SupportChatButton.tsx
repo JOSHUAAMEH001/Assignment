@@ -1,6 +1,6 @@
+import { XendColors } from '@/constants/xend-theme';
 import React from 'react';
 import { Image, Pressable, StyleSheet } from 'react-native';
-import { XendColors } from '../../constants/xend-theme';
 
 interface SupportChatButtonProps {
   onPress?: () => void;

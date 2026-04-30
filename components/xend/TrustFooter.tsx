@@ -1,6 +1,6 @@
+import { XendColors } from '@/constants/xend-theme';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { XendColors } from '../../constants/xend-theme';
 
 export default function TrustFooter() {
   return (

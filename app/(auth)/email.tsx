@@ -1,3 +1,4 @@
+import { LabeledField, PrimaryButton } from '@/components/xend';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
@@ -9,9 +10,8 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  View
+  View,
 } from 'react-native';
-import { LabeledField, PrimaryButton } from '../../components/xend';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -44,14 +44,11 @@ export default function EmailScreen() {
 
   const handleContinue = () => {
     if (validateEmail(email)) {
-      // Navigate to next screen (password/verification)
-      console.log('Continuing with email:', email);
       router.push('/(auth)/login');
     }
   };
 
   const isEmailValid = email && EMAIL_REGEX.test(email);
-  const isButtonDisabled = !isEmailValid;
 
   return (
     <SafeAreaView style={styles.container}>
@@ -59,7 +56,6 @@ export default function EmailScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoidingView}
       >
-        {/* Header Navigation */}
         <View style={styles.header}>
           <Pressable
             style={({ pressed }) => [
@@ -84,21 +80,16 @@ export default function EmailScreen() {
           </Pressable>
         </View>
 
-        {/* Main Content */}
         <ScrollView
           style={styles.scrollContent}
           contentContainerStyle={styles.scrollContentContainer}
           showsVerticalScrollIndicator={false}
         >
-          {/* Title */}
           <Text style={styles.title}>Welcome</Text>
+          <Text style={styles.subtitle}>Enter your email address</Text>
 
-          {/* Subtitle */}
-          <Text style={styles.subtitle}>Enter your email to continue</Text>
-
-          {/* Email Input Section */}
           <LabeledField
-            label=""
+            label="Email"
             value={email}
             onChangeText={handleEmailChange}
             placeholder="Enter your Email"
@@ -107,15 +98,13 @@ export default function EmailScreen() {
             keyboardType="email-address"
           />
 
-          {/* Continue Button */}
           <PrimaryButton
             title="Continue"
             onPress={handleContinue}
-            disabled={isButtonDisabled}
+            disabled={!isEmailValid}
           />
         </ScrollView>
 
-        {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerMainText}>
             Deposits insured by{' '}
@@ -170,7 +159,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     width: 44,
     height: 44,
-    backgroundColor: '#fff',
+    backgroundColor: '#111',
   },
   chatButtonPressed: {
     opacity: 0.8,
@@ -188,105 +177,35 @@ const styles = StyleSheet.create({
     paddingTop: 10,
   },
   title: {
-    fontSize: 26,
-    fontWeight: '700',
+    fontSize: 32,
+    fontWeight: '800',
     color: '#fff',
     marginVertical: 12,
-    lineHeight: 32,
+    lineHeight: 38,
   },
   subtitle: {
     fontSize: 14,
     color: '#999',
-    marginVertical: 10,
-    lineHeight: 20,
-  },
-  inputSection: {
-    marginVertical: 24,
-  },
-  inputContainer: {
-    backgroundColor: '#111',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#222',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 10,
-  },
-  inputContainerError: {
-    borderColor: '#EF4444',
-  },
-  emailIcon: {
-    width: 20,
-    height: 20,
-    marginRight: 12,
-  },
-  input: {
-    flex: 1,
-    fontSize: 16,
-    color: '#fff',
-    fontWeight: '500',
-  },
-  errorText: {
-    fontSize: 12,
-    color: '#EF4444',
-    marginTop: 8,
-    fontWeight: '500',
-  },
-  continueButton: {
-    backgroundColor: '#2563eb',
-    borderRadius: 12,
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginVertical: 15,
-    shadowColor: '#2563eb',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 6,
-  },
-  continueButtonDisabled: {
-    backgroundColor: '#1e40af',
-    shadowOpacity: 0.1,
-    elevation: 2,
-  },
-  continueButtonPressed: {
-    backgroundColor: '#1d3a8a',
-  },
-  continueButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#fff',
-  },
-  continueButtonTextDisabled: {
-    opacity: 0.6,
+    marginBottom: 24,
   },
   footer: {
     paddingHorizontal: 20,
-    paddingVertical: 16,
-    alignItems: 'center',
-    backgroundColor: '#000',
-    borderTopWidth: 1,
-    borderTopColor: '#111',
+    paddingBottom: 24,
   },
   footerMainText: {
+    color: '#999',
     fontSize: 12,
-    color: '#666',
-    lineHeight: 16,
     textAlign: 'center',
-    marginBottom: 6,
+    marginBottom: 4,
   },
   tidalText: {
-    color: '#2563eb',
-    fontWeight: '600',
+    color: '#2F4BFF',
+    fontWeight: '700',
   },
   footerSecondaryText: {
-    fontSize: 10,
-    color: '#555',
-    lineHeight: 14,
+    color: '#666',
+    fontSize: 11,
     textAlign: 'center',
+    lineHeight: 16,
   },
 });

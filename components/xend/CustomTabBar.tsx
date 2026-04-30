@@ -1,7 +1,7 @@
+import { XendColors } from '@/constants/xend-theme';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { XendColors } from '../../constants/xend-theme';
 
 export default function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   return (

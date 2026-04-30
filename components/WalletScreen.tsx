@@ -35,7 +35,7 @@ export default function WalletScreen() {
               <MaterialIcons name={showBalance ? 'visibility' : 'visibility-off'} size={22} color="#fff" />
             </TouchableOpacity>
           </View>
-          <Text style={styles.balanceAmount}>{showBalance ? '$12,480.22' : '********'}</Text>
+          <Text style={styles.balanceAmount}>{showBalance ? '₦2,450,120' : '********'}</Text>
         </View>
 
         <View style={styles.actionsRow}>

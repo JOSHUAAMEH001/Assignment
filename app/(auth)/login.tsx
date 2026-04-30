@@ -1,16 +1,17 @@
+import { PrimaryButton } from '@/components/xend';
+import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Eye, EyeOff } from 'lucide-react-native';
 import React, { useState } from 'react';
 import {
-    Image,
-    Pressable,
-    SafeAreaView,
-    StyleSheet,
-    Text,
-    TextInput,
-    View,
+  Image,
+  Pressable,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
 } from 'react-native';
-import { PrimaryButton } from '../../components/xend';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -36,7 +37,10 @@ export default function LoginScreen() {
 
           <View style={styles.profileRow}>
             <View style={styles.avatarPlaceholder} />
-            <Text style={styles.profileText}>Welcome, Ameh Joshua</Text>
+            <View>
+              <Text style={styles.welcomeText}>Welcome,</Text>
+              <Text style={styles.profileText}>Joshua Ameh</Text>
+            </View>
           </View>
 
           <View style={styles.mainContent}>
@@ -75,8 +79,8 @@ export default function LoginScreen() {
             </View>
 
             <View style={styles.bioButtonContainer}>
-              <View style={styles.bioButton}> 
-                <View style={styles.bioIconPlaceholder} />
+              <View style={styles.bioButton}>
+                <MaterialIcons name="fingerprint" size={34} color="#2F4BFF" />
               </View>
             </View>
 
@@ -161,10 +165,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#222',
     marginRight: 12,
   },
+  welcomeText: {
+    color: '#999',
+    fontSize: 14,
+  },
   profileText: {
     color: '#fff',
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: 18,
+    fontWeight: '700',
   },
   mainContent: {
     marginTop: 30,
